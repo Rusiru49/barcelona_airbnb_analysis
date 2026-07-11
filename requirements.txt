@@ -1,0 +1,16 @@
+pandas>=2.2
+numpy>=1.26
+duckdb>=1.0
+scipy>=1.13
+statsmodels>=0.14
+matplotlib>=3.9
+seaborn>=0.13
+plotly>=5.22
+geopandas>=0.14
+folium>=0.16
+shapely>=2.0
+pyyaml>=6.0
+requests>=2.32
+beautifulsoup4>=4.12
+pytest>=8.2
+scikit-learn>=1.5

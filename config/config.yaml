@@ -1,0 +1,97 @@
+# ============================================================
+# Project configuration — Barcelona Airbnb Market Intelligence
+# ============================================================
+city:
+  name: "barcelona"
+  country: "spain"
+  region: "catalonia"
+  # Inside Airbnb download page for this city (used by the ingestion
+  # scraper to auto-discover the latest data links). If auto-discovery
+  # fails (site structure changes), paste direct .csv.gz URLs below
+  # under `manual_urls` and the downloader will use those instead.
+  get_the_data_url: "https://insideairbnb.com/get-the-data/"
+  manual_urls:
+    listings: null        # e.g. "https://data.insideairbnb.com/spain/catalonia/barcelona/2026-06-25/data/listings.csv.gz"
+    calendar: null
+    reviews: null
+    neighbourhoods: null
+    neighbourhoods_geojson: null
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  external_dir: "data/external"
+  figures_dir: "reports/figures"
+  duckdb_path: "data/processed/barcelona_airbnb.duckdb"
+  data_quality_report: "reports/data_quality_report.md"
+
+files:
+  listings_raw: "listings.csv.gz"
+  calendar_raw: "calendar.csv.gz"
+  reviews_raw: "reviews.csv.gz"
+  neighbourhoods_raw: "neighbourhoods.csv"
+  neighbourhoods_geojson_raw: "neighbourhoods.geojson"
+
+# Column names as they actually appear in this Barcelona export
+# (this city's export has a few non-standard extra columns compared
+# to the generic Inside Airbnb schema, e.g. hosts_time_as_user_years,
+# price_quote_* fields, license text block — cleaning code references
+# these names directly).
+columns:
+  listings:
+    id: "id"
+    price: "price"
+    neighbourhood_cleansed: "neighbourhood_cleansed"
+    neighbourhood_group_cleansed: "neighbourhood_group_cleansed"
+    latitude: "latitude"
+    longitude: "longitude"
+    room_type: "room_type"
+    property_type: "property_type"
+    accommodates: "accommodates"
+    bedrooms: "bedrooms"
+    beds: "beds"
+    bathrooms: "bathrooms"
+    host_id: "host_id"
+    host_since: "host_since"
+    host_is_superhost: "host_is_superhost"
+    host_listings_count: "host_listings_count"
+    number_of_reviews: "number_of_reviews"
+    reviews_per_month: "reviews_per_month"
+    review_scores_rating: "review_scores_rating"
+    minimum_nights: "minimum_nights"
+    maximum_nights: "maximum_nights"
+    availability_365: "availability_365"
+    estimated_occupancy_l365d: "estimated_occupancy_l365d"
+    estimated_revenue_l365d: "estimated_revenue_l365d"
+    last_scraped: "last_scraped"
+  calendar:
+    listing_id: "listing_id"
+    date: "date"
+    available: "available"
+    minimum_nights: "minimum_nights"
+    maximum_nights: "maximum_nights"
+    # `price` is present in the standard Inside Airbnb schema but was not
+    # visible in the provided sample rows. The pipeline checks for its
+    # presence at runtime and degrades gracefully (see src/cleaning and
+    # src/stats) rather than assuming it exists.
+    price: "price"
+  reviews:
+    listing_id: "listing_id"
+    review_id: "id"
+    date: "date"
+    reviewer_id: "reviewer_id"
+    reviewer_name: "reviewer_name"
+    comments: "comments"
+  neighbourhoods:
+    neighbourhood_group: "neighbourhood_group"
+    neighbourhood: "neighbourhood"
+
+validation:
+  min_price: 1.0
+  max_price: 10000.0
+  min_latitude: 41.30
+  max_latitude: 41.47
+  min_longitude: 2.05
+  max_longitude: 2.25
+
+random_seed: 42

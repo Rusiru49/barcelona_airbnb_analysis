@@ -1,0 +1,13 @@
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+*.duckdb
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+reports/figures/*.png
+.env
